@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cafe Picante | Official Menu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* SMOOTH SCROLLING - Makes the links work perfectly */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: rgb(156, 86, 19);
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        /* NAVIGATION */
+        header {
+            background: rgba(21, 21, 21, 0.95);
+            padding: 15px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid #706001;
+            backdrop-filter: blur(10px);
+        }
+       .logo-img{
+                border-radius: 30px;
+       }
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #e7771cd0;
+            text-decoration: none;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin: 0 15px;
+        }
+
+        nav ul li a {
+            color: rgb(212, 88, 15);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color:#f3f1ecf1;;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            height: 70vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url(https://static.vecteezy.com/system/resources/thumbnails/074/817/357/small/assortment-of-fast-food-including-pizza-burger-fries-onion-rings-and-pretzels-photo.jpg);
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .hero h1 { font-size: 60px; margin-bottom: 10px; color: #fff; }
+        .hero p { font-size: 20px; color: #ec551a; font-weight: 600; }
+
+        /* CATEGORY NAVIGATION BAR */
+        .category-nav {
+            background: #1a1a1a;
+            position: sticky;
+            top: 72px; /* Sits right under main header */
+            z-index: 999;
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid #333;
+        }
+
+        .category-nav a {
+            color: #e45e31;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+
+        .category-nav a:hover {
+            color: #f7f5f5;
+        }
+.about-section{
+    
+    padding-top: 30px;
+    padding-bottom: 30px;
+    padding-left: 30px;
+    padding-right: 30px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    text-align: center;
+    background-color:rgb(71, 45, 28);
+    color: rgb(240, 235, 233);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 20px;
+    
+}
+
+
+        /* MENU SECTIONS */
+        .menu-section {
+            padding: 80px 8% 20px;
+        }
+
+        .section-title {
+            font-size: 32px;
+            margin-bottom: 40px;
+            border-left: 5px solid #e63946;
+            padding-left: 15px;
+            text-transform: uppercase;
+        }
+
+        /* GRID SYSTEM */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: #151515;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid #222;
+        }
+
+        .card:hover {
+            transform: scale(1.03);
+            border-color: #e63946;
+            box-shadow: 0 10px 20px rgba(230, 57, 70, 0.2);
+        }
+
+        .card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        .card-body h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .card-body p {
+            color: #888;
+            font-size: 13px;
+            height: 40px;
+            margin-bottom: 15px;
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price {
+            font-size: 20px;
+            color: #e63946;
+            font-weight: 700;
+        }
+
+        .order-btn {
+            background: transparent;
+            border: 1px solid #e63946;
+            color: #e63946;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .order-btn:hover {
+            background: #e63946;
+            color: white;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #1b1a1a;
+            padding: 80px 8% 30px;
+            margin-top: 100px;
+            border-top: 1px solid #e63946;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+        }
+
+        .footer-col h4 {
+            color: #fff;
+            margin-bottom: 25px;
+            font-size: 18px;
+            position: relative;
+        }
+
+        .footer-col h4::after {
+            content: '';
+            width: 30px;
+            height: 2px;
+            background: #e63946;
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+        }
+
+        .footer-col p, .footer-col li {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 12px;
+            list-style: none;
+        }
+
+.footer {
+  background: #111;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+/*.social-icons {
+  margin-top: 10px;
+}*/
+
+.social-icons a {
+  color: white;
+  font-size: 22px;
+  margin: 0 10px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.social-icons a:hover {
+  color: #ff0000;
+}
+
+        .copyright {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid #111;
+            color: #fcf2f2;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <img src="https://img.freepik.com/premium-vector/spicy-logo-template-design_1272808-133.jpg?semt=ais_hybrid&w=740&q=80" width="150px" alt="" id="logo">
+        <a href="#" class="logo"><h1>THE SPICY BITE</h1></a>
+        <nav>
+            <ul>
+                <li><a href="#Home">Home</a></li>
+                <li><a href="#About">About</a></li>
+                <li><a href="#burgers">Menu</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>THE SPICY BITE</h1>
+        <p>AUTOBHAN ROAD | HYDERABAD</p>
+    </section>
+    
+    <section class="about-section" id="About">   
+        <div class="About">     
+        <h1 class="About-section">About</h1>
+        <p>Welcome to Cafe  – where flavor meets freshness.
+We serve delicious, high-quality food made with the finest ingredients and a passion for taste.
+From mouthwatering fast food to comforting meals, every dish is prepared to give you a memorable dining experience.
+Our warm ambiance and friendly service make Cafe the perfect place to relax, meet friends, and enjoy great food.
+At Cafe , every bite is full of taste, quality, and love.</p>
+        </div>
+        </section>
+    <div class="category-nav">
+        <a href="#burgers">Burgers</a>
+        <a href="#pizza">Pizza</a>
+        <a href="#steaks">Steaks</a>
+        <a href="#chinese">Chinese</a>
+    </div>
+
+    <section class="menu-section" id="burgers">
+        <h2 class="section-title">Signature Burgers</h2>
+        <div class="grid">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500" alt="Burger">
+                <div class="card-body">
+                    <h3>Zinger Deluxe</h3>
+                    <p>Classic crunchy chicken with secret sauce.</p>
+                    <div class="price-row"><span class="price">Rs. 590</span><button class="order-btn">Order</button></div>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://milanopizza.pk/_next/image?url=https%3A%2F%2Fassets.indolj.io%2Fupload%2F1677492350-Beef%20Jalapeno%20Burger%20With%20Cheese.jpeg&w=3840&q=75" alt="Burger">
+                <div class="card-body">
+                    <h3>Beef Jalapeno</h3>
+                    <p>Double grilled patty with spicy jalapenos.</p>
+                    <div class="price-row"><span class="price">Rs. 850</span><button class="order-btn">Order</button></div>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=500" alt="Burger">
+                <div class="card-body">
+                    <h3>Mushroom Swiss</h3>
+                    <p>Beef patty topped with sautéed mushrooms.</p>
+                    <div class="price-row"><span class="price">Rs. 920</span><button class="order-btn">Order</button></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="menu-section" id="pizza">
+        <h2 class="section-title">Artisan Pizzas</h2>
+        <div class="grid">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=500" alt="Pizza">
+                <div class="card-body">
+                    <h3>Picante Special</h3>
+                    <p>Everything on it! Chicken, beef, and veggies.</p>
+                    <div class="price-row"><span class="price">Rs. 1,450</span><button class="order-btn">Order</button></div>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?w=500" alt="Pizza">
+                <div class="card-body">
+                    <h3>Chicken Tikka</h3>
+                    <p>Desi style spicy chicken tikka chunks.</p>
+                    <div class="price-row"><span class="price">Rs. 1,200</span><button class="order-btn">Order</button></div>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?w=500" alt="Pizza">
+                <div class="card-body">
+                    <h3>Fajita Passion</h3>
+                    <p>Marinated chicken with onions and bell peppers.</p>
+                    <div class="price-row"><span class="price">Rs. 1,200</span><button class="order-btn">Order</button></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="menu-section" id="steaks">
+        <h2 class="section-title">Premium Steaks</h2>
+        <div class="grid">
+            <div class="card">
+                <img src="https://static.tossdown.com/images/8cc212a5-722b-4524-8f6c-57ff93b59650.webp" alt="Steak">
+                <div class="card-body">
+                    <h3>Black Pepper Steak</h3>
+                    <p>Grilled fillet served with black pepper sauce.</p>
+                    <div class="price-row"><span class="price">Rs. 1,850</span><button class="order-btn">Order</button></div>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?w=500" alt="Steak">
+                <div class="card-body">
+                    <h3>Tarragon Chicken</h3>
+                    <p>Succulent chicken breast in creamy tarragon.</p>
+                    <div class="price-row"><span class="price">Rs. 1,550</span><button class="order-btn">Order</button></div>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1558030006-450675393462?w=500" alt="Steak">
+                <div class="card-body">
+                    <h3>Mushroom Steak</h3>
+                    <p>Beef steak with rich, creamy mushroom gravy.</p>
+                    <div class="price-row"><span class="price">Rs. 1,950</span><button class="order-btn">Order</button></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="menu-section" id="chinese">
+        <h2 class="section-title">Chinese Fusion</h2>
+        <div class="grid">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1525755662778-989d0524087e?w=500" alt="Chinese">
+                <div class="card-body">
+                    <h3>Dynamite Chicken</h3>
+                    <p>Crispy chicken tossed in spicy mayo sauce.</p>
+                    <div class="price-row"><span class="price">Rs. 950</span><button class="order-btn">Order</button></div>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?w=500" alt="Chinese">
+                <div class="card-body">
+                    <h3>Chicken Chowmein</h3>
+                    <p>Stir-fried noodles with veggies and chicken.</p>
+                    <div class="price-row"><span class="price">Rs. 850</span><button class="order-btn">Order</button></div>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQl9qLptQU528D1RmQ_sXxZdQdwT1mn9IjHSA&s" alt="Chinese">
+                <div class="card-body">
+                    <h3>Manchurian & Rice</h3>
+                    <p>Classic chicken manchurian with egg fried rice.</p>
+                    <div class="price-row"><span class="price">Rs. 990</span><button class="order-btn">Order</button></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>EMBER & SPICE</h4>
+                <p>The pride of Autobhan Road. We bring you the best fusion of fast food and fine dining in Hyderabad.</p>
+            </div>
+            <div class="footer-col">
+                <h4>CATEGORIES</h4>
+                <ul>
+                    <li><a href="#burgers" style="color:#777; text-decoration:none;">Burgers & Sandwiches</a></li>
+                    <li><a href="#pizza" style="color:#777; text-decoration:none;">Italian Pizza</a></li>
+                    <li><a href="#steaks" style="color:#777; text-decoration:none;">Sizzling Steaks</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>VISIT US</h4>
+                <p>Autobhan Road, Hyderabad, Sindh.</p>
+                <p>Call: (022) 1234567</p>
+                <p>Email: info@Ember & Spice.com</p>
+            <footer class="footer">
+  <p>Follow Us</p>
+
+  <div class="social-icons">
+    <a href="#"><i class="fab fa-facebook-f"></i></a>
+    <a href="#"><i class="fab fa-instagram"></i></a>
+    <a href="#"><i class="fab fa-twitter"></i></a>
+    <a href="#"><i class="fab fa-youtube"></i></a>
+  </div>
+</footer>
+
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 Ember & Spice Hyderabad. For Educational Assignment Purposes.
+        </div>
+    </footer>
+
+</body>
+</html>

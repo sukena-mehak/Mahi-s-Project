@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cafe Picante | Autobhan Hyderabad</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS STYLES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+        }
+
+        /* --- HEADER & NAV --- */
+        header {
+            background: #1a1a1a;
+            color: white;
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .logo h1 {
+            color: #ff4757; /* Picante Red */
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin: 0 15px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #ff4757;
+        }
+
+        .search-container input {
+            padding: 8px 15px;
+            border-radius: 20px;
+            border: none;
+            outline: none;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 60vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            font-weight: 300;
+        }
+
+        /* --- CATEGORY BAR --- */
+        .category-nav {
+            background: white;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .cat-btn {
+            padding: 10px 25px;
+            border: 2px solid #ff4757;
+            border-radius: 30px;
+            color: #ff4757;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .cat-btn:hover, .cat-btn.active {
+            background: #ff4757;
+            color: white;
+        }
+
+        /* --- FOOD CARDS SECTION --- */
+        .menu-container {
+            padding: 50px 10%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .card-info {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .card-info h3 {
+            margin-bottom: 10px;
+            color: #1a1a1a;
+        }
+
+        .price {
+            display: block;
+            font-size: 1.3rem;
+            color: #ff4757;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .order-btn {
+            background: #1a1a1a;
+            color: white;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .order-btn:hover {
+            background: #ff4757;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #1a1a1a;
+            color: #999;
+            padding: 50px 10% 20px;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .footer-content h4 {
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #333;
+            padding-top: 20px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <h1>CAFE PICANTE</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Menu</a></li>
+                <li><a href="#">Deals</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="search-container">
+            <input type="text" placeholder="Search for food...">
+        </div>
+    </header>
+
+    <section class="hero">
+        <h2>Taste the Quality</h2>
+        <p>Located at Autobhan Road, Hyderabad</p>
+    </section>
+
+    <div class="category-nav">
+        <a href="#" class="cat-btn active">All</a>
+        <a href="#" class="cat-btn">Pizza</a>
+        <a href="#" class="cat-btn">Burgers</a>
+        <a href="#" class="cat-btn">Steaks</a>
+        <a href="#" class="cat-btn">Chinese</a>
+    </div>
+
+    <main class="menu-container">
+        
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500&q=80" alt="Burger">
+            <div class="card-info">
+                <h3>Supreme Beef Burger</h3>
+                <p>Juicy beef patty with special picante sauce.</p>
+                <span class="price">Rs. 895</span>
+                <button class="order-btn">Order Now</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=500&q=80" alt="Pizza">
+            <div class="card-info">
+                <h3>Picante Fire Pizza</h3>
+                <p>Spicy chicken, jalapenos, and melted mozzarella.</p>
+                <span class="price">Rs. 1,495</span>
+                <button class="order-btn">Order Now</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?w=500&q=80" alt="Sides">
+            <div class="card-info">
+                <h3>Dynamite Chicken</h3>
+                <p>Fried chicken tossed in spicy dynamite sauce.</p>
+                <span class="price">Rs. 995</span>
+                <button class="order-btn">Order Now</button>
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div>
+                <h4>About Cafe Picante</h4>
+                <p>The finest dining experience on Autobhan Road, Hyderabad. Serving fast food, Chinese, and steaks.</p>
+            </div>
+            <div>
+                <h4>Contact Us</h4>
+                <p>Autobhan Road, next to Dawood Mart</p>
+                <p>Hyderabad, Sindh</p>
+                <p>Phone: +92 300 1234567</p>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <p>Privacy Policy</p>
+                <p>Terms of Service</p>
+                <p>Branch Locator</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2024 Cafe Picante Hyderabad. All Rights Reserved.
+        </div>
+    </footer>
+</body>
+</html>
